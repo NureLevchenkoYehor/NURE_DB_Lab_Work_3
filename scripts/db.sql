@@ -118,7 +118,7 @@ CREATE OR REPLACE FUNCTION fn_trg_protect_soft_deleted()
 RETURNS TRIGGER AS $$
 BEGIN
     IF (OLD.deleted_at IS NOT NULL AND NEW.deleted_at IS NOT NULL) THEN
-       RAISE EXCEPTION 'Неможливо змінити видалений запис (ID: %). Спочатку відновіть його.', OLD.id;
+       RAISE EXCEPTION 'Неможливо змінити видалений запис. Спочатку відновіть його.';
     END IF;
     RETURN NEW;
 END;
@@ -216,7 +216,7 @@ BEGIN
     END IF;
 
     IF p_new_price > (v_old_price * 2) THEN
-        RAISE EXCEPTION 'Максимально допустиме підвищення: %. Нове: %.', (v_old_price * 2), p_new_price;
+        RAISE EXCEPTION 'Максимально допустиме підвищення: %. Нове було: %.', (v_old_price * 2), p_new_price;
     END IF;
 
     UPDATE products 
