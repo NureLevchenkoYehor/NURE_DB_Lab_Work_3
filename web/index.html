@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="uk">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NureDB Admin</title>
+    <link rel="stylesheet" href="resources/style.css">
+</head>
+
+
+<body>
+    <div id="statusMessage"></div>
+
+    <h1>NureDB Panel</h1>
+
+    <div class="card">
+        <h2>Товари</h2>
+        <button class="btn btn-primary" onclick="loadProducts()">🔄 Оновити список</button>
+
+        <table id="productsTable">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Часові маркери</th>
+                    <th>Назва</th>
+                    <th>Категорія</th>
+                    <th>Ціна</th>
+                    <th>Дії</th>
+                </tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+    </div>
+
+    <div class="card">
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+            <h2>Замовлення</h2>
+            <div>
+                <button class="btn btn-success" onclick="openCreateOrderModal()">➕ Нове замовлення</button>
+                <button class="btn btn-primary" onclick="loadOrders()">🔄 Оновити список</button>
+            </div>
+        </div>
+
+        <table id="ordersTable">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Дата створення</th>
+                    <th>Клієнт</th>
+                    <th>Товари</th>
+                    <th>Сума</th>
+                </tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+    </div>
+
+    <div class="card">
+        <h2>Аналітика (LTV)</h2>
+
+        <h3>Користувачі </h3>
+
+        <button class="btn btn-primary" onclick="loadCustomers()">🔄 Оновити список</button>
+
+        <table id="customersTable">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Прізвище</th>
+                    <th>Ім'я</th>
+                    <th>Пошта</th>
+                    <th>LTV</th>
+                </tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+
+        <h3>Звіт за Місяць</h3>
+        <div class="form-group">
+            <input type="number" id="reportYear" placeholder="Рік (2015)" style="width: 100px;">
+            <input type="number" id="reportMonth" placeholder="Місяць (1-12)" style="width: 100px;">
+            <button class="btn btn-primary" onclick="loadMonthlyReport()">Сформувати звіт</button>
+        </div>
+
+        <table id="reportTable">
+            <thead>
+                <tr>
+                    <th>Дата</th>
+                    <th>К-сть замовлень</th>
+                    <th>Виручка за день</th>
+                </tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+    </div>
+
+    <div id="editModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeEditModal()">&times;</span>
+            <h2>Редагування ціни</h2>
+
+            <div class="form-group">
+                <label>Поточна ціна:</label>
+                <input type="text" id="modalOldPrice" disabled style="background: #eee;">
+            </div>
+
+            <div class="form-group">
+                <label>Нова ціна:</label>
+                <input type="number" id="modalNewPrice" placeholder="Введіть нову ціну">
+            </div>
+
+            <div style="text-align: right; margin-top: 20px;">
+                <button class="btn btn-danger" onclick="closeEditModal()">Скасувати</button>
+                <button class="btn btn-success" onclick="submitPriceUpdate()">Зберегти зміни</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="orderModal" class="modal">
+        <div class="modal-content" style="width: 500px;">
+            <span class="close" onclick="closeOrderModal()">&times;</span>
+            <h2>Створити замовлення</h2>
+
+            <div class="form-group">
+                <label>Клієнт ID:</label>
+                <input type="number" id="newOrderCustomerId" placeholder="ID клієнта" style="width: 100%;">
+            </div>
+
+            <h4>Товари у кошику:</h4>
+            <div id="orderItemsList"
+                style="background: #f9f9f9; padding: 10px; margin-bottom: 10px; max-height: 150px; overflow-y: auto;">
+                <p style="color: #888; font-style: italic;">Кошик порожній</p>
+            </div>
+
+            <div class="form-group" style="background: #eee; padding: 10px; border-radius: 4px;">
+                <input type="number" id="addItemId" placeholder="ID Товару" style="width: 80px;">
+                <input type="number" id="addItemQty" placeholder="К-сть" style="width: 60px;" value="1">
+                <button class="btn btn-primary" onclick="addOrderItem()">+ Додати</button>
+            </div>
+
+            <div style="text-align: right; margin-top: 20px;">
+                <button class="btn btn-danger" onclick="closeOrderModal()">Скасувати</button>
+                <button class="btn btn-success" onclick="submitNewOrder()">Створити замовлення</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="resources/script.js"></script>
+</body>
+
+</html>
